@@ -1,0 +1,33 @@
+#account { max-width: 900px; margin: clamp(22px,5vw,76px) auto }
+.login-panel { display: grid; grid-template-columns: 46% 54%; background: var(--panel); border-radius: 24px; overflow: hidden; border: 1px solid var(--line) }
+.login-panel > img { width: 100%; object-fit: cover; object-position: 26% center; height: 100%; min-height: 460px }
+.account-body { padding: 46px 11%; align-self: center; min-width: 0 }
+.account-body h1 { font-size: 30px; margin-bottom: 26px; overflow-wrap: anywhere }
+.account-body label { display: block; font-size: 14px; margin: 18px 0; font-weight: 550 }
+.account-body input, #people select { width: 100%; display: block; border-radius: 10px; padding: 12px 14px; background: var(--paper); border: 1px solid var(--line); font-weight: 400; font-size: 16px; margin-top: 6px }
+#submit { width: 100%; margin-top: 26px }
+#switch, #logout { display: block; margin: 20px auto 0; font-size: 15px; color: var(--link) }
+#feedback { color: var(--link); font-size: 14px; margin-top: 16px; text-align: center }
+#feedback:empty { display: none }
+#account .notice { font-size: 14px; color: var(--muted) }
+#account button:disabled { opacity: .55; cursor: wait }
+#role-label { color: var(--copy); margin-top: -14px }
+.profile-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 28px }
+#profile details { border-block: 1px solid var(--line); padding: 14px 0 }
+#profile summary { cursor: pointer }
+#profile .hello { margin-bottom: 12px }
+#directory, #work-area { margin-top: 32px }
+#directory h2 { margin-bottom: 10px }
+#people > div { display: flex; align-items: center; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line) }
+#people strong { margin-right: auto; overflow-wrap: anywhere; min-width: 0 }
+#people select { margin: 0; padding: 7px; width: auto }
+#people button { white-space: nowrap }
+#more-members { margin-top: 16px }
+@media(max-width:740px) {
+  #account { margin-top: 14px }
+  .login-panel { grid-template-columns: 100%; border-radius: 18px }
+  .login-panel > img { min-height: 0; height: 150px; object-position: 50% 56% }
+  .account-body { padding: 26px 7% }
+  .account-body h1 { font-size: 25px; margin-bottom: 20px }
+  .profile-links .button { padding: 0 12px }
+}

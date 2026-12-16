@@ -11,7 +11,7 @@
   <link rel="canonical" href="{{ page.url | absolute_url | escape }}">
   <meta property="og:title" content="{{ title | escape }}">
   <meta property="og:description" content="{{ description | escape }}">
-  <meta property="og:image" content="{{ page.cover | default: '/assets/art/writer.webp' | absolute_url | escape }}">
+  <meta property="og:image" content="{{ page.cover | default: '/assets/art/seaside.webp' | absolute_url | escape }}">
   <link rel="icon" href="{{ '/assets/cat.svg' | relative_url }}" type="image/svg+xml">
   <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
   <script>
@@ -32,6 +32,7 @@
       <a href="{{ '/about/' | relative_url }}" {% if page.nav == 'about' %}aria-current="page"{% endif %}>关于</a>
     </nav>
     <div class="tools">
+      <a class="account-link" href="{{ '/login/' | relative_url }}" aria-label="登录或查看账号" title="我的账号">{% include icon.html name="account" %}<span>登录</span></a>
       <button id="search" aria-label="搜索文章" title="搜索文章 (/)">{% include icon.html name="search" %}</button>
       <button id="theme" aria-label="深色模式" title="切换明暗模式">{% include icon.html name="moon" %}{% include icon.html name="sun" %}</button>
       <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="导航菜单">{% include icon.html name="menu" %}{% include icon.html name="close" %}</button>
@@ -40,7 +41,6 @@
   <main class="wrap" id="main">{{ content }}</main>
   <footer class="wrap bottom">
     <span>© {{ site.time | date: '%Y' }} {{ site.title }}</span>
-    <a href="{{ '/write/' | relative_url }}">{% include icon.html name="pen" %}写文章</a>
     <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
     <a href="{{ site.profile_url }}">GitHub {% include icon.html name="external" %}</a>
   </footer>

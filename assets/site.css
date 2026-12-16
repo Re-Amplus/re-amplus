@@ -75,6 +75,7 @@ nav a[aria-current]::after {
   background: var(--orange); transform: rotate(-3deg); border-radius: 80% 20% 70% 40%;
 }
 .tools { position: relative; gap: 12px; padding-left: 24px; margin-right: -8px }
+.account-link { display: flex; gap: 6px; align-items: center; font-weight: 550; min-height: 42px; margin-right: 10px }
 .tools::before { content: ""; position: absolute; left: 0; height: 20px; width: 1px; background: var(--line) }
 .tools button, .query button { display: grid; place-items: center; width: 40px; height: 42px; font-size: 18px }
 #menu, #menu[aria-expanded="true"] svg:first-child, #menu[aria-expanded="false"] svg:last-child,
@@ -83,21 +84,26 @@ nav a[aria-current]::after {
 
 /* Home */
 .hero {
-  display: grid; grid-template-columns: 56% 41%; justify-content: space-between; align-items: center;
-  padding: clamp(38px, 3.8vw, 56px) 0 clamp(46px, 4.4vw, 64px);
-  border-bottom: 1px solid var(--line);
+  position: relative; isolation: isolate; overflow: hidden; border-radius: 22px;
+  display: flex; align-items: center; min-height: clamp(330px,32vw,410px);
+  padding: 40px 4.5%; background: #fff1d9;
 }
+.hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg,#fff4dfb3 19%,#fff4df91 40%,transparent 58%);
+}
+[data-theme=dark] .hero::before { background: linear-gradient(90deg,#262525 0%,#282727ee 33%,#1a2130a6 51%,#15213933 75%) }
 .hello {
   color: var(--orange); font: 700 clamp(24px, 2.2vw, 32px)/1.2 Kalam, cursive;
   width: fit-content; transform: rotate(-5deg); margin-bottom: 20px; position: relative;
 }
 .hello svg { position: absolute; width: .94em; right: -1.08em; top: -.23em; stroke: currentColor; stroke-width: 3.8; stroke-linecap: round }
-.hero h1 { letter-spacing: -.035em; font-size: clamp(32px, 4.15vw, 56px); line-height: 1.18; font-weight: 750 }
+.hero h1 { letter-spacing: -.035em; font-size: clamp(32px, 3.51vw, 45px); line-height: 1.18; font-weight: 750 }
 .hero h1 span { position: relative; display: inline-block; margin-left: .09em; letter-spacing: -.04em }
 .hero h1 svg { position: absolute; width: 103%; height: .32em; left: -1%; bottom: -.18em; fill: var(--orange); z-index: -1 }
 .lead { font-size: clamp(16px, 1.36vw, 19px); color: var(--copy); margin: 28px 0 31px; letter-spacing: .015em }
-.mascot { width: 100%; user-select: none }
-[data-theme="dark"] .mascot { filter: drop-shadow(0 0 1.5px #ffecd2) drop-shadow(0 0 20px #ffdb9020) }
+.mascot { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 61% center; user-select: none }
+.hero .social a + a { border-color: #8f897d }
 .social { gap: 14px; flex-wrap: wrap }
 .button {
   justify-content: center; gap: 9px; font-weight: 550; font-size: 15px;
@@ -176,8 +182,8 @@ body:has(dialog[open]) { overflow: hidden }
 
 @media (max-width: 950px) {
   .wrap { width: 90% }
-  .hero { grid-template-columns: 57% 41% }
-  .hero h1 { font-size: 4.55vw }
+  .hero { min-height: 300px; padding: 30px 3.6% }
+  .hero h1 { font-size: 3.95vw }
   .lead { margin: 22px 0; font-size: 15px }
   .top { height: 82px }
   .button { font-size: 14px; padding: 0 16px; height: 42px }
@@ -189,6 +195,8 @@ body:has(dialog[open]) { overflow: hidden }
   .brand img { width: 33px }
   .tools { padding: 0; gap: 0 }
   .tools button { font-size: 16px; width: 38px }
+  .account-link { width: 38px; margin: 0; justify-content: center }
+  .account-link span { display: none }
   .tools::before, nav { display: none }
   #menu { display: grid }
   nav.open {
@@ -196,13 +204,16 @@ body:has(dialog[open]) { overflow: hidden }
     background: var(--panel); border: 1px solid var(--line); padding: 12px 22px 16px;
     border-radius: 15px; box-shadow: 0 10px 32px #30210815;
   }
-  .hero { grid-template-columns: 100%; padding: 35px 0 31px; text-align: center; gap: 28px }
+  .hero { flex-direction: column; padding: 28px 0 0; text-align: center; margin-top: 9px; border-radius: 17px }
+  .hero > div { width: 100% }
+  .hero::before { display: none }
+  [data-theme=dark] .hero { background: #2a2a2c }
   .hello { margin: 0 auto 16px; font-size: 23px }
-  .hero h1 { font-size: clamp(24px,8.1vw,42px) }
-  .lead { font-size: clamp(13px,3.7vw,16px); margin: 19px auto 22px; text-wrap: balance }
+  .hero h1 { font-size: clamp(22px,7.5vw,38px) }
+  .lead { font-size: clamp(13px,3.7vw,16px); margin: 19px auto 22px; text-wrap: balance; padding-inline: 10px }
   .hero .social { justify-content: center; gap: 12px }
   .social .button { height: 40px; padding: 0 15px; font-size: 14px }
-  .mascot { width: 78%; margin: auto; max-width: 320px }
+  .mascot { position: static; height: auto; aspect-ratio: 1.65; object-position: right 50%; margin-top: 2px; mask-image: linear-gradient(transparent,#000 23%) }
   .section-head { margin: 30px 0 19px }
   .section-head h2 { font-size: 22px; gap: 8px }
   .section-head h2 svg { width: 25px }

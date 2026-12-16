@@ -1,0 +1,58 @@
+---
+layout: default
+title: 我的账号
+permalink: /login/
+noindex: true
+---
+<link rel="stylesheet" href="{{ '/assets/account.css' | relative_url }}">
+<script defer src="{{ '/assets/vendor/supabase.min.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/account.js' | relative_url }}" data-markdown="{{ '/assets/vendor/markdown-it.min.js' | relative_url }}"></script>
+<section id="account">
+  <div class="login-panel">
+    <img src="{{ '/assets/art/walk.webp' | relative_url }}" alt="夏日稻田旁，一列红色电车驶过小桥" width="960" height="540">
+    <section class="account-body">
+      <form id="credentials" method="post" hidden>
+        <h1 id="welcome">欢迎回来</h1>
+        <label>用户名<input name="username" required autocomplete="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]{3,24}" placeholder="3–24 位字母、数字或下划线" autocapitalize="none" spellcheck="false"></label>
+        <label>密码<input name="password" type="password" required autocomplete="current-password" placeholder="输入密码"></label>
+        <label id="repeat" hidden>确认密码<input name="repeat" type="password" autocomplete="new-password" placeholder="再输入一次密码"></label>
+        <p class="notice" id="register-hint" hidden>注册后默认为读者。请妥善保管密码，暂不支持邮箱找回。</p>
+        <button class="button primary" id="submit">登录</button>
+        <button type="button" id="switch">还没有账号？注册</button>
+      </form>
+      <section id="profile" hidden>
+        <p class="hello">Welcome!</p>
+        <h1 id="handle"></h1>
+        <p id="role-label"></p>
+        <div class="profile-links">
+          <a class="button primary" href="{{ '/articles/' | relative_url }}">浏览文章</a>
+          <button class="button" id="workspace" hidden>进入工作台</button>
+          <button class="button" id="members" hidden>成员管理</button>
+        </div>
+        <details>
+          <summary>修改密码</summary>
+          <form id="password-form" method="post">
+            <label>当前密码<input name="current" type="password" autocomplete="current-password" required></label>
+            <label>新密码<input name="next" type="password" autocomplete="new-password" placeholder="至少 10 个字符" minlength="10" required></label>
+            <label>确认新密码<input name="repeat" type="password" autocomplete="new-password" required></label>
+            <button class="button">保存密码</button>
+          </form>
+        </details>
+        <button id="logout">退出登录</button>
+      </section>
+      <p id="feedback" role="status">正在连接账号服务…</p>
+      <button class="button" id="reconnect" hidden>重新连接</button>
+      <noscript>登录需要启用 JavaScript。</noscript>
+    </section>
+  </div>
+  <section id="directory" hidden>
+    <h2>成员管理</h2>
+    <p class="notice">仅显示低于你当前等级的成员。修改后，对方重新打开账号页即可看到新权限。</p>
+    <div id="people"></div>
+    <button class="button" id="more-members" hidden>加载更多</button>
+  </section>
+</section>
+<section id="work-area" hidden>
+  <button class="back" id="return-account">← 返回账号</button>
+  <div id="private-content"></div>
+</section>

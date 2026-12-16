@@ -3,6 +3,12 @@ const root = document.documentElement;
 const theme = $('#theme');
 const menu = $('#menu');
 const nav = $('#nav');
+function updateAccountLabel() {
+  let active = false;
+  try { active = !!sessionStorage.getItem('re-amplus:account'); } catch {}
+  $('.account-link span').textContent = active ? '账号' : '登录';
+}
+window.addEventListener('pageshow', updateAccountLabel);
 
 function syncTheme() {
   theme.setAttribute('aria-pressed', root.dataset.theme === 'dark');
