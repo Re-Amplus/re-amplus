@@ -1,0 +1,4 @@
+{%- assign articles = site.posts -%}
+{%- if articles.size == 0 -%}
+  {%- assign articles = site.samples | sort: "date" | reverse -%}
+{%- endif -%}

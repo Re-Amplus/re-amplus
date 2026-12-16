@@ -1,0 +1,46 @@
+#desk { margin-top: 42px }
+.desk-head, .actions, .bar { display: flex; align-items: center; gap: 16px }
+.desk-head { margin-bottom: 24px }
+.desk-head h1, .actions span, .bar label, #publish h2 { margin-right: auto }
+.desk-head h1 { font-size: 32px }
+.desk-head button { color: var(--link) }
+#save-status, .hint, #count { color: var(--muted); font-size: 14px }
+.fields, .panes { display: grid; gap: 16px; margin-bottom: 16px }
+.fields { grid-template-columns: 1fr 180px 180px }
+.fields > *, .pane, #publish textarea {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 14px; min-width: 0;
+}
+.fields > * { padding: 12px 16px }
+.fields input[name="title"] { font-weight: 650; font-size: 20px }
+.panes { grid-template-columns: 1fr 1fr }
+.pane { overflow: hidden }
+.bar { height: 50px; padding: 0 20px; font-size: 14px; color: var(--copy); background: var(--soft) }
+#body, .preview {
+  display: block; background: transparent; border: none; width: 100%; height: clamp(340px,47vh,750px);
+  padding: 22px; overflow: auto; resize: none; line-height: 1.9;
+}
+#body:focus-visible { outline-offset: -3px }
+.preview h2 { margin-bottom: 20px; overflow-wrap: anywhere }
+.actions { margin-top: 22px }
+.hint { margin-top: 18px }
+#publish h2 { font-size: 21px }
+.instructions { padding: 22px 24px 30px }
+.instructions p { line-height: 1.9 }
+.instructions code { display: block; color: var(--copy); margin: 18px 0; overflow-wrap: anywhere }
+#copy-status { color: var(--link); margin-bottom: 14px }
+#publish textarea { width: 100%; height: 120px; padding: 12px }
+.hint a { text-decoration: underline; color: var(--link) }
+@media (max-width: 800px) {
+  #desk { margin-top: 22px }
+  .desk-head { gap: 10px; flex-wrap: wrap; margin-bottom: 16px }
+  .desk-head h1 { font-size: 26px }
+  #save-status { font-size: 12px; max-width: 48% }
+  .fields { grid-template-columns: 1fr 1fr; gap: 10px }
+  .fields > * { padding: 10px }
+  .fields input[name="title"] { grid-column: 1/-1 }
+  .panes { grid-template-columns: 1fr }
+  .bar { padding: 0 12px; gap: 12px; font-size: 13px }
+  .preview { height: auto; min-height: 160px; max-height: 55vh }
+  .actions { gap: 8px; flex-wrap: wrap }
+  .actions .button { padding-inline: 12px }
+}

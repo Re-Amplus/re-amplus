@@ -1,0 +1,16 @@
+---
+layout: default
+title: 关于
+nav: about
+permalink: /about/
+---
+<section class="inner reading">
+  <h1>关于这里</h1>
+  <div class="prose">
+    <p>你好，我是 {{ site.title }}。欢迎来到我的第一只主页，喵～</p>
+    <p>这间小屋里，黑猫负责看键盘，我负责写字。这里收着一些编程笔记、日常片段，还有那些暂时不知道该放在哪儿的想法。</p>
+    <img class="banner" src="{{ '/assets/art/window.webp' | relative_url }}" width="960" height="540" alt="橙色的台灯下摊着笔记本，黑猫在一旁看向窗外">
+    <p>想随便逛逛，可以从<a href="{{ '/articles/' | relative_url }}">文章列表</a>开始。想看看代码，欢迎去 GitHub 找我。也可以把下方的订阅地址添加到你常用的 RSS 阅读器里。</p>
+  </div>
+  {% include social.html %}
+</section>

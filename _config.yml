@@ -1,3 +1,37 @@
-title: Re-Amplus的一个页面（？
-remote_theme: "jekyll/minima@1e8a445"
-description: ?!Re-Amplus?!
+title: Re-Amplus
+author: Re-Amplus
+description: 记录编程、日常和偶尔冒出的奇思妙想。
+url: https://re-amplus.github.io
+baseurl: /re-amplus
+repository: Re-Amplus/re-amplus
+profile_url: https://github.com/Re-Amplus
+lang: zh-CN
+timezone: Asia/Shanghai
+permalink: /posts/:year/:month/:day/:title/
+plugins:
+  - jekyll-feed
+collections:
+  samples:
+    output: true
+    permalink: /examples/:name/
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      nav: articles
+      topic: 随笔
+  - scope:
+      path: ""
+      type: samples
+    values:
+      layout: post
+      nav: articles
+      sample: true
+exclude:
+  - README.md
+  - vendor
+  - Gemfile
+  - Gemfile.lock
+  - node_modules

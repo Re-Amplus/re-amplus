@@ -1,0 +1,30 @@
+---
+layout: default
+title: 全部文章
+nav: articles
+permalink: /articles/
+---
+{% include posts.html %}
+<section class="inner archive">
+  <h1>全部文章 <small>{{ articles.size }} 篇</small></h1>
+  <div id="filters" aria-label="按分类筛选" role="group">
+    <button aria-pressed="true">全部</button>
+    {% assign topics = articles | map: 'topic' | uniq %}
+    {% for topic in topics %}{% if topic %}<button data-topic="{{ topic | escape }}" aria-pressed="false">{{ topic | escape }}</button>{% endif %}{% endfor %}
+  </div>
+  {% assign years = articles | group_by_exp: 'post', "post.date | date: '%Y'" %}
+  {% for year in years %}
+    <section class="year">
+      <h2>{{ year.name }}</h2>
+      {% for post in year.items %}
+        <a class="entry" data-topic="{{ post.topic | default: '随笔' | escape }}" href="{{ post.url | relative_url }}">
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%m.%d" }}</time>
+          <strong>{{ post.title | escape }}</strong>
+          {% if post.sample %}<span class="demo">示例</span>{% endif %}
+          <span class="topic" data-topic="{{ post.topic | escape }}">{{ post.topic | default: '随笔' | escape }}</span>
+          {% include icon.html name="arrow" %}
+        </a>
+      {% endfor %}
+    </section>
+  {% endfor %}
+</section>

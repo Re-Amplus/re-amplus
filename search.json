@@ -1,0 +1,17 @@
+---
+layout: null
+permalink: /search.json
+---
+{% include posts.html %}
+[
+{% for post in articles %}
+  {
+    "title": {{ post.title | jsonify }},
+    "topic": {{ post.topic | default: '随笔' | jsonify }},
+    "text": {{ post.content | strip_html | normalize_whitespace | jsonify }},
+    "url": {{ post.url | relative_url | jsonify }},
+    "date": {{ post.date | date: "%Y.%m.%d" | jsonify }},
+    "sample": {{ post.sample | default: false | jsonify }}
+  }{% unless forloop.last %},{% endunless %}
+{% endfor %}
+]

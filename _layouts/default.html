@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {% capture title %}{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}{% endcapture %}
+  {% assign description = page.description | default: page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 140 %}
+  <title>{{ title | escape }}</title>
+  <meta name="description" content="{{ description | escape }}">
+  {% if page.noindex or page.sample %}<meta name="robots" content="noindex">{% endif %}
+  <link rel="canonical" href="{{ page.url | absolute_url | escape }}">
+  <meta property="og:title" content="{{ title | escape }}">
+  <meta property="og:description" content="{{ description | escape }}">
+  <meta property="og:image" content="{{ page.cover | default: '/assets/art/writer.webp' | absolute_url | escape }}">
+  <link rel="icon" href="{{ '/assets/cat.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
+  <script>
+    try {
+      if (localStorage.getItem('re-amplus:theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+  <script defer src="{{ '/assets/site.js' | relative_url }}"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="wrap top">
+    <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/cat.svg' | relative_url }}" alt="" width="39" height="36">{{ site.title }}</a>
+    <nav id="nav" aria-label="主导航">
+      <a href="{{ '/' | relative_url }}" {% if page.nav == 'home' %}aria-current="page"{% endif %}>首页</a>
+      <a href="{{ '/articles/' | relative_url }}" {% if page.nav == 'articles' %}aria-current="page"{% endif %}>文章</a>
+      <a href="{{ '/about/' | relative_url }}" {% if page.nav == 'about' %}aria-current="page"{% endif %}>关于</a>
+    </nav>
+    <div class="tools">
+      <button id="search" aria-label="搜索文章" title="搜索文章 (/)">{% include icon.html name="search" %}</button>
+      <button id="theme" aria-label="深色模式" title="切换明暗模式">{% include icon.html name="moon" %}{% include icon.html name="sun" %}</button>
+      <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="导航菜单">{% include icon.html name="menu" %}{% include icon.html name="close" %}</button>
+    </div>
+  </header>
+  <main class="wrap" id="main">{{ content }}</main>
+  <footer class="wrap bottom">
+    <span>© {{ site.time | date: '%Y' }} {{ site.title }}</span>
+    <a href="{{ '/write/' | relative_url }}">{% include icon.html name="pen" %}写文章</a>
+    <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+    <a href="{{ site.profile_url }}">GitHub {% include icon.html name="external" %}</a>
+  </footer>
+  <dialog id="finder" aria-label="搜索文章" data-index="{{ '/search.json' | relative_url }}">
+    <div class="query">
+      {% include icon.html name="search" %}
+      <input type="search" placeholder="搜索标题、分类或正文…" aria-label="搜索关键词" autocomplete="off">
+      <button aria-label="关闭搜索">{% include icon.html name="close" %}</button>
+    </div>
+    <div id="results" aria-live="polite"></div>
+  </dialog>
+</body>
+</html>

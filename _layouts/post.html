@@ -1,0 +1,14 @@
+---
+layout: default
+---
+<article class="reading inner">
+  <a class="back" href="{{ '/articles/' | relative_url }}">{% include icon.html name="arrow" %} 全部文章</a>
+  <h1>{{ page.title | escape }}</h1>
+  {% include meta.html post=page %}
+  {% if page.cover %}<img class="banner" width="960" height="540" alt="" src="{{ page.cover | relative_url | escape }}">{% endif %}
+  <div class="prose">{{ content }}</div>
+  <div class="post-end">
+    <a class="more" href="{{ '/articles/' | relative_url }}">继续阅读 {% include icon.html name="arrow" %}</a>
+    <button id="copy-link">复制链接</button>
+  </div>
+</article>

@@ -1,0 +1,5 @@
+<div class="meta">
+  <span class="topic" data-topic="{{ include.post.topic | escape }}">{{ include.post.topic | default: '随笔' | escape }}</span>
+  <time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: "%Y.%m.%d" }}</time>
+  {% if include.post.sample %}<span class="demo">示例</span>{% endif %}
+</div>
