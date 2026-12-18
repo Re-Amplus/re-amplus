@@ -1,5 +1,5 @@
 ---
-title: 写文章，几个 Markdown 语法就够了
+title: 写作常用的 Markdown 语法
 date: 2026-12-12
 topic: 技术
 description: 从小标题到代码块，一份随手可查的笔记。

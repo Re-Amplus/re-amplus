@@ -1,6 +1,6 @@
 #account { max-width: 900px; margin: clamp(22px,5vw,76px) auto }
-.login-panel { display: grid; grid-template-columns: 46% 54%; background: var(--panel); border-radius: 24px; overflow: hidden; border: 1px solid var(--line) }
-.login-panel > img { width: 100%; object-fit: cover; object-position: 26% center; height: 100%; min-height: 460px }
+.login-panel { display: grid; grid-template-columns: 46% 54%; background: var(--glass); backdrop-filter: blur(16px); box-shadow: var(--shadow); border-radius: 24px; overflow: hidden; border: 1px solid var(--line) }
+.login-panel > img { width: 100%; object-fit: cover; object-position: 44% center; height: 100%; min-height: 460px }
 .account-body { padding: 46px 11%; align-self: center; min-width: 0 }
 .account-body h1 { font-size: 30px; margin-bottom: 26px; overflow-wrap: anywhere }
 .account-body label { display: block; font-size: 14px; margin: 18px 0; font-weight: 550 }
@@ -26,8 +26,30 @@
 @media(max-width:740px) {
   #account { margin-top: 14px }
   .login-panel { grid-template-columns: 100%; border-radius: 18px }
-  .login-panel > img { min-height: 0; height: 150px; object-position: 50% 56% }
+  .login-panel > img { min-height: 0; height: 170px; object-position: 50% 61% }
   .account-body { padding: 26px 7% }
   .account-body h1 { font-size: 25px; margin-bottom: 20px }
   .profile-links .button { padding: 0 12px }
+}
+.account-body .hello { font-size: 23px; margin: 0 0 12px }
+.account-body input:focus { outline: 2px solid var(--blue); background: var(--panel); outline-offset: 0 }
+#directory, #work-area { padding: clamp(16px,3.3vw,42px); border-radius: 24px; background: var(--glass); box-shadow: var(--shadow); backdrop-filter: blur(18px) }
+#work-area #desk { margin-top: 27px }
+#work-area .desk-head h1::after { content: "✦"; color: var(--pink); margin-left: 10px; font-size: .68em; vertical-align: top }
+#work-area .bar { background: linear-gradient(116deg,#5896ff1f,#fcacc526); color: var(--ink) }
+#work-area .bar button { color: var(--link) }
+#work-area .bar button:hover { color: var(--ink) }
+#work-area .fields > *, #work-area .pane { border-radius: 16px; box-shadow: 0 3px 14px #3570a609 }
+#work-area .pane:focus-within { border-color: var(--blue) }
+#work-area .fields > :focus-visible { outline: 2px solid var(--blue); outline-offset: 0 }
+#work-area .desk-head button { background: var(--soft); padding: 5px 14px; border-radius: 30px }
+@media(max-width:740px) {
+  #work-area { padding-inline: 12px; margin-top: 16px }
+  #work-area .desk-head { gap: 5px }
+  #work-area .desk-head h1 { font-size: 21px }
+  #work-area #save-status { max-width: 40% }
+  #work-area .desk-head button { padding: 4px 9px; font-size: 14px }
+  #work-area .bar { padding: 0 9px; gap: 10px }
+  #work-area #body, #work-area .preview { padding: 16px }
+  #work-area .actions .button { padding-inline: 11px }
 }

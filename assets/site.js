@@ -15,7 +15,9 @@ function syncTheme() {
 }
 syncTheme();
 theme.onclick = () => {
+  root.classList.add('switching');
   root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('switching')));
   try { localStorage.setItem('re-amplus:theme', root.dataset.theme); } catch {}
   syncTheme();
 };
@@ -100,13 +102,20 @@ $('#filters')?.addEventListener('click', e => {
   }
 });
 
-$('#copy-link')?.addEventListener('click', async e => {
-  const btn = e.currentTarget;
-  try {
-    await navigator.clipboard.writeText(location.href);
-    btn.textContent = '已复制';
-    setTimeout(() => { btn.textContent = '复制链接'; }, 2200);
-  } catch {
-    window.prompt('请复制文章链接', location.href);
-  }
+let toastTimer;
+function announce(message) {
+  const toast = $('#toast');
+  clearTimeout(toastTimer);
+  toast.textContent = message;
+  toastTimer = setTimeout(() => { toast.textContent = ''; }, 2400);
+}
+
+for (const dialog of document.querySelectorAll('dialog:not(#finder)')) {
+  dialog.addEventListener('click', e => {
+    if (e.target === dialog || e.target.closest('[data-dismiss]')) dialog.close();
+  });
+}
+$('#shuffle')?.addEventListener('click', () => {
+  const pool = document.querySelectorAll('.entry:not([hidden]) > a');
+  if (pool.length) pool[Math.floor(Math.random()*pool.length)].click();
 });

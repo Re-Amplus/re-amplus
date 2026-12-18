@@ -4,28 +4,39 @@ nav: home
 ---
 {% include posts.html %}
 <section class="hero">
-  <div>
-    <p class="hello" lang="en">Hello, world!<svg aria-hidden="true" viewBox="0 0 34 34"><path d="m6 17 2-12m6 15 11-13m-6 21 11-4"/></svg></p>
+  <div class="intro">
+    <p class="hello" lang="en">Hello, world! {% include icon.html name="spark" %}</p>
     <h1>你好，我是 <span>{{ site.title }}<svg viewBox="0 0 310 22" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14C69 1 208-3 301 10Q313 15 302 16C200 6 95 9 10 20Q1 21 3 14Z"/><path d="M95 20Q215 6 302 16Q308 18 308 21Q198 13 95 22Z"/></svg></span></h1>
     <p class="lead">{{ site.description }}</p>
-    {% include social.html %}
+    <div class="social">
+      <a class="button primary" href="{{ '/articles/' | relative_url }}">开始阅读 {% include icon.html name="arrow" %}</a>
+      <a class="button" href="{{ site.profile_url }}">{% include icon.html name="github" %} GitHub {% include icon.html name="external" %}</a>
+    </div>
   </div>
-  <img class="mascot" fetchpriority="high" src="{{ '/assets/art/seaside.webp' | relative_url }}" width="2061" height="763" alt="玻璃风铃在窗边摇晃，黑猫从书桌上眺望夏日海湾">
+  <div class="mini-radio">
+    <button class="radio-toggle" aria-label="播放环境音">{% include icon.html name="play" %}{% include icon.html name="pause" %}</button>
+    <button class="radio-open" aria-haspopup="dialog">云海电台 {% include wave.html %}</button>
+  </div>
 </section>
-<section>
+<section class="latest">
   <div class="section-head">
-    <h2><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 21 21 3q2-2 4 0l4 4q1 1 0 3L11 27l-9 3Z" fill="#ff813d"/><path d="m5 21 6 6-9 3Z" fill="#fff1cc"/><path d="m17 8 7 7m-5-10 8 7m-7-1L8 24"/><path d="m2 30 1-4 3 3Z" fill="currentColor"/></g></svg>最新文章</h2>
+    <h2>{% include icon.html name="spark" %}最新文章</h2>
     <a class="more" href="{{ '/articles/' | relative_url }}">全部文章 {% include icon.html name="arrow" %}</a>
   </div>
   <div class="cards">
     {% for post in articles limit:3 %}
       {% capture fallback %}/assets/art/{% cycle 'window', 'computer', 'walk' %}.webp{% endcapture %}
-      <a class="card" href="{{ post.url | relative_url }}">
-        <div class="cover"><img src="{{ post.cover | default: fallback | relative_url | escape }}" width="960" height="540" alt=""></div>
-        {% include meta.html post=post %}
-        <h3>{{ post.title | escape }}</h3>
-        <p>{{ post.description | default: post.excerpt | strip_html | strip | escape | truncate: 88 }}</p>
-      </a>
+      <article class="card">
+        <a href="{{ post.url | relative_url }}">
+          <div class="cover"><img src="{{ post.cover | default: fallback | relative_url | escape }}" width="1080" height="608" alt=""></div>
+          <div class="blurb">
+            {% include meta.html post=post %}
+            <h3>{{ post.title | escape }}</h3>
+            <p>{{ post.description | default: post.excerpt | strip_html | strip | escape | truncate: 88 }}</p>
+          </div>
+        </a>
+        {% include save.html item=post %}
+      </article>
     {% endfor %}
   </div>
 </section>

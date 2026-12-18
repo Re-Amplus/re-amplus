@@ -1,5 +1,16 @@
 <svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
   {%- case include.name -%}
+    {%- when 'bookmark' -%}<path d="M6.5 3h11A1.5 1.5 0 0 1 19 4.5V21l-7-4.8L5 21V4.5A1.5 1.5 0 0 1 6.5 3Z"/>
+    {%- when 'spark' -%}<path stroke="none" fill="currentColor" d="M10 2C8.7 10 8 11 1 13c7 2 8 3 9 11 1.4-8 2-9 9-11-7-2-8-3-9-11Z"/><path stroke="none" fill="var(--pink)" d="M19 0c-.7 4-1 4.4-5 5.5C18 6.5 18.3 7 19 11c.7-4 1-4.5 5-5.5C20 4.4 19.7 4 19 0Z"/>
+    {%- when 'play' -%}<path d="M6 4.9q0-2 2-1l12.2 7q1.6 1 0 2l-12.2 7q-2 1-2-1Z" fill="currentColor" stroke="none"/>
+    {%- when 'pause' -%}<path d="M6 5h4v14H6zm8 0h4v14h-4z" fill="currentColor" stroke-width="1"/>
+    {%- when 'headset' -%}<path d="M3 16v-4a9 9 0 0 1 18 0v4M3 14a2 2 0 0 1 2-2h2.5v8H5a2 2 0 0 1-2-2zm18 0a2 2 0 0 0-2-2h-2.5v8H19a2 2 0 0 0 2-2z"/>
+    {%- when 'sliders' -%}<path d="M3 7h5m4 0h9M3 17h9m4 0h5"/><circle cx="10" cy="7" r="2.4"/><circle cx="14" cy="17" r="2.4"/>
+    {%- when 'clock' -%}<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+    {%- when 'list' -%}<path d="M9 5h12M9 12h12M9 19h12M3 5h.7M3 12h.7M3 19h.7"/>
+    {%- when 'copy' -%}<rect x="8" y="8" width="12" height="13" rx="2.5"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/>
+    {%- when 'shuffle' -%}<path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2c2 0 3-1 4.5-3M14 9c1.5-2 2.5-3 4.5-3H21m-3-3 3 3-3 3"/>
+    {%- when 'up' -%}<path d="M12 21V3m-7 7 7-7 7 7"/>
     {%- when 'account' -%}<circle cx="12" cy="8" r="4"/><path d="M4 21c.5-4.3 3.1-6.5 8-6.5s7.5 2.2 8 6.5"/>
     {%- when 'search' -%}<circle cx="10.8" cy="10.8" r="7.7"/><path d="m16.5 16.5 5 5"/>
     {%- when 'moon' -%}<path d="M20.9 14a9.15 9.15 0 0 1-11-11 9.15 9.15 0 1 0 11 11Z"/>

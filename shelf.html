@@ -1,0 +1,33 @@
+---
+layout: default
+title: 我的书架
+nav: shelf
+permalink: /shelf/
+noindex: true
+---
+{% include posts.html %}
+<section class="inner shelf">
+  <header class="page-head">
+    <p class="hello">Bookshelf {% include icon.html name="spark" %}</p>
+    <h1>我的书架</h1>
+    <p class="subtitle">收藏和阅读进度仅保存在当前浏览器。</p>
+  </header>
+  <div class="sheet">
+    <div class="filter-line">
+      <div id="tabs" role="group" aria-label="书架">
+        <button aria-pressed="true" data-view="saved">我的收藏</button>
+        <button aria-pressed="false" data-view="recent">最近阅读</button>
+      </div>
+      <button id="clear" hidden>清空记录</button>
+    </div>
+    <noscript>请启用 JavaScript 查看本地书架。</noscript>
+    <section id="shelf-list" hidden>
+      {% for post in articles %}{% include entry.html item=post %}{% endfor %}
+    </section>
+    <div id="empty" hidden>
+      {% include icon.html name="bookmark" %}
+      <h2></h2><p></p>
+      <a class="button primary" href="{{ '/articles/' | relative_url }}">去翻翻文章 {% include icon.html name="arrow" %}</a>
+    </div>
+  </div>
+</section>

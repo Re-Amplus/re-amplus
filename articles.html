@@ -6,25 +6,27 @@ permalink: /articles/
 ---
 {% include posts.html %}
 <section class="inner archive">
-  <h1>全部文章 <small>{{ articles.size }} 篇</small></h1>
-  <div id="filters" aria-label="按分类筛选" role="group">
-    <button aria-pressed="true">全部</button>
-    {% assign topics = articles | map: 'topic' | uniq %}
-    {% for topic in topics %}{% if topic %}<button data-topic="{{ topic | escape }}" aria-pressed="false">{{ topic | escape }}</button>{% endif %}{% endfor %}
+  <header class="page-head">
+    <p class="hello">Archive {% include icon.html name="spark" %}</p>
+    <h1>全部文章</h1>
+  </header>
+  <div class="sheet">
+    <div class="filter-line">
+      <div id="filters" aria-label="按分类筛选" role="group">
+        <button aria-pressed="true">全部 · {{ articles.size }}</button>
+        {% assign topics = articles | map: 'topic' | uniq %}
+        {% for topic in topics %}{% if topic %}<button data-topic="{{ topic | escape }}" aria-pressed="false">{{ topic | escape }}</button>{% endif %}{% endfor %}
+      </div>
+      <button id="shuffle" class="more">{% include icon.html name="shuffle" %} 随机一篇</button>
+    </div>
+    {% assign years = articles | group_by_exp: 'post', "post.date | date: '%Y'" %}
+    {% for year in years %}
+      <section class="year">
+        <h2>{{ year.name }}</h2>
+        {% for post in year.items %}
+          {% include entry.html item=post %}
+        {% endfor %}
+      </section>
+    {% endfor %}
   </div>
-  {% assign years = articles | group_by_exp: 'post', "post.date | date: '%Y'" %}
-  {% for year in years %}
-    <section class="year">
-      <h2>{{ year.name }}</h2>
-      {% for post in year.items %}
-        <a class="entry" data-topic="{{ post.topic | default: '随笔' | escape }}" href="{{ post.url | relative_url }}">
-          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%m.%d" }}</time>
-          <strong>{{ post.title | escape }}</strong>
-          {% if post.sample %}<span class="demo">示例</span>{% endif %}
-          <span class="topic" data-topic="{{ post.topic | escape }}">{{ post.topic | default: '随笔' | escape }}</span>
-          {% include icon.html name="arrow" %}
-        </a>
-      {% endfor %}
-    </section>
-  {% endfor %}
 </section>

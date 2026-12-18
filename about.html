@@ -4,13 +4,18 @@ title: 关于
 nav: about
 permalink: /about/
 ---
-<section class="inner reading">
-  <h1>关于这里</h1>
-  <div class="prose">
-    <p>你好，我是 {{ site.title }}。欢迎来到我的第一只主页，喵～</p>
-    <p>这间小屋里，黑猫负责看键盘，我负责写字。这里收着一些编程笔记、日常片段，还有那些暂时不知道该放在哪儿的想法。</p>
-    <img class="banner" src="{{ '/assets/art/window.webp' | relative_url }}" width="960" height="540" alt="橙色的台灯下摊着笔记本，黑猫在一旁看向窗外">
-    <p>想随便逛逛，可以从<a href="{{ '/articles/' | relative_url }}">文章列表</a>开始。想看看代码，欢迎去 GitHub 找我。也可以把下方的订阅地址添加到你常用的 RSS 阅读器里。</p>
+<section class="inner about">
+  <header class="page-head"><p class="hello">About me {% include icon.html name="spark" %}</p><h1>关于这里</h1></header>
+  <div class="sheet bio">
+    <img src="{{ '/assets/art/window.webp' | relative_url }}" width="1080" height="608" alt="窗边的猫望着晚霞与月亮">
+    <div>
+      <h2>你好，我是 {{ site.title }}。</h2>
+      <div class="prose">
+        <p>欢迎来到我的第一只主页，喵～</p>
+        <p>这间小屋里，黑猫负责看键盘，我负责写字。这里收着编程笔记、日常片段，还有那些暂时不知道该放在哪儿的想法。</p>
+        <p>从<a href="{{ '/articles/' | relative_url }}">文章列表</a>挑一篇，或是戴上耳机，听一会儿<button class="radio-open" aria-haspopup="dialog">云海电台</button>。喜欢的文章可以放到<a href="{{ '/shelf/' | relative_url }}">书架</a>，留给下一次路过的自己。</p>
+      </div>
+      {% include social.html %}
+    </div>
   </div>
-  {% include social.html %}
 </section>

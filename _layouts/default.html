@@ -11,7 +11,7 @@
   <link rel="canonical" href="{{ page.url | absolute_url | escape }}">
   <meta property="og:title" content="{{ title | escape }}">
   <meta property="og:description" content="{{ description | escape }}">
-  <meta property="og:image" content="{{ page.cover | default: '/assets/art/seaside.webp' | absolute_url | escape }}">
+  <meta property="og:image" content="{{ page.cover | default: '/assets/art/whale.webp' | absolute_url | escape }}">
   <link rel="icon" href="{{ '/assets/cat.svg' | relative_url }}" type="image/svg+xml">
   <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
   <script>
@@ -21,27 +21,39 @@
   </script>
   <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
   <script defer src="{{ '/assets/site.js' | relative_url }}"></script>
+  <script defer src="{{ '/assets/reading.js' | relative_url }}"></script>
+  <script defer src="{{ '/assets/radio.js' | relative_url }}"></script>
 </head>
-<body>
+<body class="{% if page.nav == 'home' %}home{% else %}inside{% endif %}">
+  <div class="sky" aria-hidden="true">
+    {% if page.nav == 'home' %}
+      <img src="{{ '/assets/art/whale.webp' | relative_url }}" fetchpriority="high" width="2048" height="745" alt="">
+      <i></i><i></i><i></i><i></i>
+    {% else %}
+      <img src="{{ '/assets/art/tides.webp' | relative_url }}" width="1840" height="681" alt="">
+    {% endif %}
+  </div>
   <a class="skip" href="#main">跳到正文</a>
   <header class="wrap top">
     <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/cat.svg' | relative_url }}" alt="" width="39" height="36">{{ site.title }}</a>
     <nav id="nav" aria-label="主导航">
       <a href="{{ '/' | relative_url }}" {% if page.nav == 'home' %}aria-current="page"{% endif %}>首页</a>
       <a href="{{ '/articles/' | relative_url }}" {% if page.nav == 'articles' %}aria-current="page"{% endif %}>文章</a>
+      <a href="{{ '/shelf/' | relative_url }}" {% if page.nav == 'shelf' %}aria-current="page"{% endif %}>书架</a>
       <a href="{{ '/about/' | relative_url }}" {% if page.nav == 'about' %}aria-current="page"{% endif %}>关于</a>
     </nav>
     <div class="tools">
-      <a class="account-link" href="{{ '/login/' | relative_url }}" aria-label="登录或查看账号" title="我的账号">{% include icon.html name="account" %}<span>登录</span></a>
       <button id="search" aria-label="搜索文章" title="搜索文章 (/)">{% include icon.html name="search" %}</button>
+      <button class="radio-open" aria-label="云海电台" title="云海电台" aria-haspopup="dialog">{% include icon.html name="headset" %}</button>
       <button id="theme" aria-label="深色模式" title="切换明暗模式">{% include icon.html name="moon" %}{% include icon.html name="sun" %}</button>
+      <a class="account-link" href="{{ '/login/' | relative_url }}" aria-label="登录或查看账号" title="我的账号">{% include icon.html name="account" %}<span>登录</span></a>
       <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="导航菜单">{% include icon.html name="menu" %}{% include icon.html name="close" %}</button>
     </div>
   </header>
   <main class="wrap" id="main">{{ content }}</main>
   <footer class="wrap bottom">
     <span>© {{ site.time | date: '%Y' }} {{ site.title }}</span>
-    <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+    <a href="{{ '/feed.xml' | relative_url }}">{% include icon.html name="rss" %} RSS</a>
     <a href="{{ site.profile_url }}">GitHub {% include icon.html name="external" %}</a>
   </footer>
   <dialog id="finder" aria-label="搜索文章" data-index="{{ '/search.json' | relative_url }}">
@@ -52,5 +64,7 @@
     </div>
     <div id="results" aria-live="polite"></div>
   </dialog>
+  {% include radio.html %}
+  <div id="toast" role="status"></div>
 </body>
 </html>

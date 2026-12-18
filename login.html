@@ -9,9 +9,10 @@ noindex: true
 <script defer src="{{ '/assets/account.js' | relative_url }}" data-markdown="{{ '/assets/vendor/markdown-it.min.js' | relative_url }}"></script>
 <section id="account">
   <div class="login-panel">
-    <img src="{{ '/assets/art/walk.webp' | relative_url }}" alt="夏日稻田旁，一列红色电车驶过小桥" width="960" height="540">
+    <img src="{{ '/assets/art/walk.webp' | relative_url }}" alt="樱花树下，蓝白列车穿过云海" width="1080" height="608">
     <section class="account-body">
       <form id="credentials" method="post" hidden>
+        <p class="hello">Hello again! {% include icon.html name="spark" %}</p>
         <h1 id="welcome">欢迎回来</h1>
         <label>用户名<input name="username" required autocomplete="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]{3,24}" placeholder="3–24 位字母、数字或下划线" autocapitalize="none" spellcheck="false"></label>
         <label>密码<input name="password" type="password" required autocomplete="current-password" placeholder="输入密码"></label>

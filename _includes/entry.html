@@ -1,0 +1,12 @@
+{% capture default_cover %}/assets/art/{% cycle 'window', 'computer', 'walk' %}.webp{% endcapture %}
+<div class="entry" data-topic="{{ include.item.topic | default: '随笔' | escape }}" data-path="{{ include.item.url | relative_url }}">
+  <a href="{{ include.item.url | relative_url }}">
+    <img width="150" height="90" loading="lazy" src="{{ include.item.cover | default: default_cover | relative_url | escape }}" alt="">
+    <div>
+      <strong>{{ include.item.title | escape }}</strong>
+      {% include meta.html post=include.item %}
+      <small class="place"></small>
+    </div>
+  </a>
+  {% include save.html item=include.item %}
+</div>

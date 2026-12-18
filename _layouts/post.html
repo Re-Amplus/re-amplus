@@ -1,14 +1,38 @@
 ---
 layout: default
 ---
-<article class="reading inner">
+<div class="progress" aria-hidden="true"><div></div></div>
+<article class="inner reading sheet" id="story" data-url="{{ page.url | relative_url }}">
   <a class="back" href="{{ '/articles/' | relative_url }}">{% include icon.html name="arrow" %} 全部文章</a>
   <h1>{{ page.title | escape }}</h1>
   {% include meta.html post=page %}
-  {% if page.cover %}<img class="banner" width="960" height="540" alt="" src="{{ page.cover | relative_url | escape }}">{% endif %}
-  <div class="prose">{{ content }}</div>
+  {% if page.cover %}<img class="banner" width="1080" height="608" alt="" src="{{ page.cover | relative_url | escape }}">{% endif %}
+  <div class="read-tools" role="group" aria-label="阅读工具">
+    <button id="toc-open" aria-label="文章目录" title="文章目录" aria-haspopup="dialog">{% include icon.html name="list" %}<span>目录</span></button>
+    <button id="settings-open" title="阅读设置" aria-label="阅读设置" aria-haspopup="dialog"><b>Aa</b><span>排版</span></button>
+    <button class="radio-open" aria-label="云海电台" title="云海电台" aria-haspopup="dialog">{% include icon.html name="headset" %}<span>电台</span></button>
+    {% include save.html item=page %}
+    <button id="copy-link" aria-label="复制链接" title="复制链接">{% include icon.html name="copy" %}<span>复制链接</span></button>
+  </div>
+  <div class="prose" id="prose">{{ content }}</div>
   <div class="post-end">
-    <a class="more" href="{{ '/articles/' | relative_url }}">继续阅读 {% include icon.html name="arrow" %}</a>
-    <button id="copy-link">复制链接</button>
+    <a href="#main" class="more">{% include icon.html name="up" %} 回到顶部</a>
+    {% include posts.html %}
+    {% for item in articles %}{% if item.url == page.url %}{% assign next_index = forloop.index | modulo: articles.size %}{% assign next_post = articles[next_index] %}{% endif %}{% endfor %}
+    {% if next_post and next_post.url != page.url %}<a class="more next" href="{{ next_post.url | relative_url }}">下一篇 · {{ next_post.title | escape }} {% include icon.html name="arrow" %}</a>
+    {% else %}<a class="more" href="{{ '/articles/' | relative_url }}">全部文章 {% include icon.html name="arrow" %}</a>{% endif %}
   </div>
 </article>
+<dialog id="toc" aria-labelledby="toc-label">
+  <div class="query"><h2 id="toc-label">文章目录</h2><button data-dismiss aria-label="关闭目录">{% include icon.html name="close" %}</button></div>
+  <div id="chapters"></div>
+</dialog>
+<dialog id="settings" aria-labelledby="settings-label">
+  <div class="query"><h2 id="settings-label">阅读排版</h2><button data-dismiss aria-label="关闭设置">{% include icon.html name="close" %}</button></div>
+  <div class="controls">
+    <label>字号 <input type="range" id="font-size" min="15" max="24" value="18"><output for="font-size"></output></label>
+    <label>行距 <input type="range" id="leading" min="1.5" max="2.5" step=".1" value="2"><output for="leading"></output></label>
+    <p id="type-preview">海面很静，云里藏着一声鲸鸣。</p>
+    <button id="type-reset" class="button">恢复默认</button>
+  </div>
+</dialog>

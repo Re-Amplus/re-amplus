@@ -2,7 +2,16 @@
 
 ReAmplus 的第一只主页喵～ 这里记录编程、日常和偶尔冒出的奇思妙想。
 
-[访问主页](https://re-amplus.github.io/re-amplus/) · [全部文章](https://re-amplus.github.io/re-amplus/articles/) · [订阅更新](https://re-amplus.github.io/re-amplus/feed.xml)
+[访问主页](https://re-amplus.github.io/re-amplus/) · [全部文章](https://re-amplus.github.io/re-amplus/articles/) · [我的书架](https://re-amplus.github.io/re-amplus/shelf/) · [订阅更新](https://re-amplus.github.io/re-amplus/feed.xml)
+
+## 阅读
+
+- 按 `/` 搜索标题、分类或正文。也可以在文章列表选一个分类，再点「随机一篇」。
+- 点文章上的书签即可收藏。从书架的「最近阅读」打开未读完的文章，可以回到上次阅读的位置。清空阅读记录会保留收藏。
+- 文章工具栏可以打开目录、调整字号和行距、复制链接。代码块有独立的复制按钮。
+- 点击耳机图标打开「云海电台」，可选海浪、细雨或风铃。声音在浏览器中生成，收起面板会继续播放，离开页面后停止。
+
+书架和阅读偏好保存在当前浏览器，不会同步到账号。共用设备时，退出账号后这些记录仍在。
 
 ## 账号
 

@@ -1,0 +1,19 @@
+<dialog id="radio" aria-labelledby="radio-label">
+  <div class="radio-art">
+    <button data-dismiss aria-label="收起电台">{% include icon.html name="close" %}</button>
+    <button class="radio-toggle" aria-label="播放环境音">{% include icon.html name="play" %}{% include icon.html name="pause" %}</button>
+  </div>
+  <div class="controls">
+    <h2 id="radio-label">云海电台 {% include wave.html %}</h2>
+    <div id="stations" role="group" aria-label="声音">
+      <button data-sound="ocean" aria-pressed="true">海浪</button>
+      <button data-sound="rain" aria-pressed="false">细雨</button>
+      <button data-sound="chime" aria-pressed="false">风铃</button>
+    </div>
+    <label>音量<input type="range" id="volume" min="0" max="100" value="35"><output for="volume">35%</output></label>
+    <label>定时停止<select id="timer">
+      <option value="0">不定时</option><option value="5">5 分钟</option><option value="15">15 分钟</option><option value="30">30 分钟</option><option value="60">60 分钟</option>
+    </select><output for="timer"></output></label>
+    <p id="radio-note">在当前页面播放，收起面板后可继续听。</p>
+  </div>
+</dialog>
